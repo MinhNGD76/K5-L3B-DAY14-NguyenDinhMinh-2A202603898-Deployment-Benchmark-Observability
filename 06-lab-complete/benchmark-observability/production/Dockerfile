@@ -29,6 +29,9 @@ ENV PATH=/home/agent/.local/bin:$PATH
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+# User `agent` có home là /app, nên không có dòng này Python tìm package ở /app/.local thay vì
+# /home/agent/.local (nơi COPY --from=builder đặt chúng) và uvicorn báo ModuleNotFoundError.
+ENV PYTHONUSERBASE=/home/agent/.local
 
 EXPOSE 8000
 
