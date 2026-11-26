@@ -3,7 +3,10 @@ services:
   - type: web
     name: production-agent
     runtime: docker
-    dockerfilePath: ./Dockerfile
+    # Đường dẫn tính từ gốc repo: gốc repo cũng có một Dockerfile khác (app Go của Part 2),
+    # không chỉ rõ thì Render build nhầm file đó.
+    dockerfilePath: ./06-lab-complete/Dockerfile
+    dockerContext: ./06-lab-complete
     plan: free
     healthCheckPath: /health
     envVars:
